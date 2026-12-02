@@ -43,18 +43,6 @@ the direct probability-gap signal `p_S - p_T`.
 
 ![Figure 3: gradient allocation under OPD objectives](assets/figure3.png)
 
-## What is included
-
-- The Slime-based Bernoulli OPD, Balanced Bernoulli, GC-OPD, PowerOPD, SuRe, and Vanilla OPD implementations.
-- Reproducible launch configurations for all four teacher–student settings.
-- One training entry point and one evaluation entry point.
-- AIME24 Avg@8 checkpoint selection by default.
-- Final evaluation defaults matching the experiments: Avg@32 for competition benchmarks, MATH500 is always Avg@4.
-
-See [RESULTS.md](RESULTS.md) for the complete reported table and [REPRODUCING.md](REPRODUCING.md)
-for the model downloads, conversion, complete training matrix, PowerOPD reference recipe,
-checkpoint selection, and final evaluation commands.
-
 
 > [!TIP]
 > ### ⚡ Bring Bernoulli OPD into your own codebase
