@@ -28,9 +28,10 @@ Yaokai Jin<sup>2</sup>,
 [![release sanity](https://github.com/duterscmy/Bernoulli-OPD/actions/workflows/ci.yml/badge.svg)](https://github.com/duterscmy/Bernoulli-OPD/actions/workflows/ci.yml)
 [![version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/duterscmy/Bernoulli-OPD)
 
-This repository is the official implementation of **Bernoulli On-Policy Distillation (BOPD)**,
-introduced in [arXiv:2611.02093](https://arxiv.org/abs/2611.02093). It provides the training,
-evaluation, and reproducibility code for BOPD and the comparison methods reported in the paper.
+This repository is the reference implementation for
+[arXiv:2611.02093](https://arxiv.org/abs/2611.02093). It is intentionally maintained as a full
+Slime source fork plus a paper-reproduction layer; the upstream baseline, project-specific
+surface, and synchronization policy are documented in [PROVENANCE.md](PROVENANCE.md).
 
 
 ![Figure 1: token distribution and gradient allocation](assets/figure1.png)
@@ -53,6 +54,36 @@ the direct probability-gap signal `p_S - p_T`.
 See [RESULTS.md](RESULTS.md) for the complete reported table and [REPRODUCING.md](REPRODUCING.md)
 for the model downloads, conversion, complete training matrix, PowerOPD reference recipe,
 checkpoint selection, and final evaluation commands.
+
+
+> [!TIP]
+> ### ⚡ Bring Bernoulli OPD into your own codebase
+>
+> Already have an OPD training pipeline?  Bernoulli OPD requires only a simple
+> change to the distillation loss.
+>
+> **Ask your coding agent (Claude Code, Codex, etc.):**
+>
+> ```text
+> Integrate Bernoulli OPD into my existing OPD training pipeline.
+>
+> For each student-sampled token, replace the vanilla sampled
+> reverse-KL loss with binary cross-entropy:
+>
+> L = -p_T * log(p_S) - (1-p_T) * log(1-p_S)
+>
+> The resulting sampled-token logit gradient is:
+>
+> dL/dz_y = p_S - p_T
+>
+> Keep teacher probabilities detached and use numerically
+> stable computations. Preserve the existing rollout pipeline,
+> token masks, loss normalization, and training configuration.
+>
+> Reference:
+> https://arxiv.org/abs/2611.02093
+> ```
+>
 
 
 ## Experimental settings
@@ -90,7 +121,7 @@ export DATA_ROOT=/path/to/data
 ```
 
 If the Conda environment is already active, set `SKIP_CONDA_ACTIVATE=1`. Otherwise the scripts
-use `CONDA_ENV_NAME=bopd-slime` and `CONDA_SH=$HOME/miniconda3/etc/profile.d/conda.sh`.
+use `CONDA_ENV_NAME=opsa-slime` and `CONDA_SH=$HOME/miniconda3/etc/profile.d/conda.sh`.
 
 The included `build_conda.sh` is a reference recipe and pins cuDNN 9.17.1.4 for the tested stack;
 users should select compatible compiled packages for their own hardware. The CUDA container can be built from the repository root with
